@@ -1,4 +1,10 @@
 package com.phtdev.url_shortener.repositories;
 
-public interface UrlRepository {
+import com.phtdev.url_shortener.entities.Url;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface UrlRepository extends JpaRepository<Url, Long> {
+    Optional<Url> findByshortenedUrl(String shortenedUrl);
 }
